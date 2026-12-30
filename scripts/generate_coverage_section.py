@@ -25,7 +25,7 @@ def generate_progress_bar(percent: float, length: int = 30):
     return f"{bar}  {percent}%"
 
 
-def update_readme(coverage: float, update_date: str, readme_path: int = "README.md"):
+def update_readme(coverage: float, update_date: str, readme_path: str = "README.md"):
     start_tag = "<!-- coverage:start -->"
     end_tag = "<!-- coverage:end -->"
 
@@ -50,5 +50,5 @@ Updated at: {update_date}
 
 if __name__ == "__main__":
     coverage = get_coverage()
-    udpate_date = get_date()
-    update_readme(coverage, udpate_date)
+    update_date = get_date()
+    update_readme(coverage, update_date)

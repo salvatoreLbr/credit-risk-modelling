@@ -7,16 +7,16 @@ help: ## show this help
 
 
 .PHONY: lint
-lint:
-	uv run ruff format src
-	uv run ruff check --fix src
+lint: ## format and lint the code
+	uv run ruff format .
+	uv run ruff check --fix .
 
 
 .PHONY: test
-test:
+test: ## run the tests and update the coverage in the README
 	uv run pytest --cov-report=term-missing --cov-report=xml --cov=src/credit_risk_modelling/ tests/test_credit_risk_modelling/
 	uv run python scripts/generate_coverage_section.py
 
 .PHONY: webapp
-webapp:
-	streamlit run src/credit_risk_modelling/app.py
+webapp: ## start the web app
+	uv run streamlit run src/credit_risk_modelling/app.py

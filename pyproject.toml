@@ -1,7 +1,7 @@
 [project]
 name = "credit-risk-modelling"
 version = "0.1.0"
-description = "Repo including principals credit risk algos and applications based on Credit-Risk Modelling book"
+description = "Main credit-risk models and applications, based on the book Credit-Risk Modelling by David Jamieson Bolder"
 authors = [
     {name="Salvatore Albore", email="salvatore.albore@gmail.com"}
 ]
@@ -9,17 +9,8 @@ readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 dependencies = [
-    "alembic>=1.15.2",
-    "cryptography>=45.0.1",
     "matplotlib>=3.6.2",
     "numpy>=1.23.4",
-    "openpyxl>=3.1.5",
-    "pandas>=2.2.3",
-    "passlib[bcrypt]>=1.7.4",
-    "pydantic>=2.11.4",
-    "pydantic-settings>=2.9.1",
-    "seaborn>=0.12.2",
-    "sqlalchemy>=2.0.40",
     "streamlit>=1.45.0",
 ]
 
