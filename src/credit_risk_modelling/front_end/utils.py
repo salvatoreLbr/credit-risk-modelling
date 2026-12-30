@@ -3,44 +3,36 @@ import streamlit as st
 from credit_risk_modelling.lang.language import TEXTS
 
 
-def change_language():
-    st.sidebar.selectbox(
-        label=TEXTS[st.session_state["lang_key"]]["language_select"],
-        options=["Italiano", "English"],
-        key="language_selector",
-        on_change=set_language,
-        index=0 if st.session_state["lang_key"] == "it" else 1,
-    )
+LANGUAGES = {"Italiano": "it", "English": "en"}
 
 
-def get_language() -> str | None:
+def init_streamlit_session() -> None:
     if "lang_key" not in st.session_state:
-        init_streamlit_session()
+        st.session_state["lang_key"] = "it"
+
+
+def get_language() -> str:
+    init_streamlit_session()
     return st.session_state["lang_key"]
 
 
-def get_language_dict() -> dict:
-    lang_key = st.session_state["lang_key"]
-    st.session_state["lang_dict"] = TEXTS[lang_key]["home_page"]
-    return TEXTS[lang_key]["home_page"]
+def set_language() -> None:
+    """Store the selected language. Called when the language selector changes."""
+    st.session_state["lang_key"] = LANGUAGES[st.session_state["language_selector"]]
 
 
-def init_streamlit_session():
-    if "lang_key" not in st.session_state:
-        st.session_state["lang_key"] = "it"
-
-
-def set_language():
-    # Questa funzione viene chiamata quando la lingua viene cambiata
-    if st.session_state["language_selector"] == "Italiano":
-        st.session_state["lang_key"] = "it"
-    else:
-        st.session_state["lang_key"] = "en"
-    _ = get_language_dict()
-
-
-def set_sidebar():
+def set_sidebar() -> None:
+    """Show the page links and the language selector."""
+    lang_key = get_language()
+    wording = TEXTS[lang_key]
     with st.sidebar:
-        change_language()
+        st.page_link("pages/1_home_page.py", label=wording["home_page"]["link"])
+        st.page_link("pages/2_getting_started.py", label=wording["getting_started"]["link"])
         st.divider()
-
+        st.selectbox(
+            label=wording["language_select"],
+            options=list(LANGUAGES),
+            key="language_selector",
+            on_change=set_language,
+            index=list(LANGUAGES.values()).index(lang_key),
+        )
