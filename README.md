@@ -6,6 +6,10 @@ Python implementations of credit-risk models, with a small Streamlit app (Italia
 that introduces the main concepts. The project follows the book *Credit-Risk Modelling* by
 David Jamieson Bolder.
 
+Parts of the code are a rework of
+[djbolder/credit-risk-modelling](https://github.com/djbolder/credit-risk-modelling) (GPL v3),
+which also provides the sample data in `static/data`.
+
 It currently covers the **independent-default binomial model**: how much can a loan portfolio
 lose if each counterparty defaults independently of the others?
 
@@ -88,6 +92,7 @@ src/credit_risk_modelling/
 ├── pages/           # Streamlit pages
 ├── front_end/       # sidebar and language selection
 ├── lang/            # Italian and English texts
+├── data.py          # sample portfolio loading
 ├── app.py           # web app entry point
 └── main.py          # command-line example
 static/data/         # sample default probabilities and exposures
@@ -109,9 +114,15 @@ the simulation. CI runs them on Python 3.10, 3.12 and 3.14.
 - Defaults are independent. In reality they cluster in downturns, so this model understates tail
   risk. Models with default dependence are the natural next step.
 - Losses equal the full exposure: recoveries are not modelled.
-- The web app covers the basic concepts only. VaR and ES are available from Python, not yet from
-  the app.
+- The web app shows a fixed sample portfolio. Choosing the portfolio and the confidence level is
+  only possible from Python.
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Copyright (C) 2023-2026 Salvatore Albore. Released under the
+[GNU General Public License v3](LICENSE).
+
+This project is a modified version of parts of
+[djbolder/credit-risk-modelling](https://github.com/djbolder/credit-risk-modelling) by David
+Jamieson Bolder, reworked since January 2023. The original code and the sample data are also
+under the GPL v3.

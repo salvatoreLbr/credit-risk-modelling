@@ -1,10 +1,9 @@
-from pathlib import Path
-
 import numpy as np
 
 from credit_risk_modelling.charts.draw import (
     get_cumulative_distribution_function_chart,
 )
+from credit_risk_modelling.data import load_default_probabilities
 from credit_risk_modelling.distributions.binomial import (
     independent_binomial_loss_distribution_analytic,
     independent_binomial_loss_distribution_simulation,
@@ -13,9 +12,6 @@ from credit_risk_modelling.metrics.risk_measures import (
     compute_risk_measure_analytic,
     compute_risk_measures_simulation,
 )
-
-
-DATA_DIR = Path(__file__).resolve().parents[2] / "static" / "data"
 
 
 def main() -> None:
@@ -31,7 +27,7 @@ def main() -> None:
 
     print("\nSimulation, one default probability per counterparty")
     m = 1_000_000
-    default_probabilities = np.load(DATA_DIR / "default_probabilities.npy")
+    default_probabilities = load_default_probabilities()
     exposures = np.full(n, exposure)
     sorted_loss_distribution = independent_binomial_loss_distribution_simulation(
         n, m, default_probabilities, exposures

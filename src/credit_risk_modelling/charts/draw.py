@@ -33,6 +33,7 @@ def get_probability_density_function_chart(
     plot_chart: bool,
     bins: int = 30,
     title: str = "Distribution",
+    x_label: str = "",
     vertical_line_dict: dict[str, dict] | None = None,
 ) -> None:
     """Draw a histogram that approximates the probability density function."""
@@ -40,6 +41,7 @@ def get_probability_density_function_chart(
     ax.hist(distribution_value, bins, density=True, label="PDF")
     draw_vertical_lines(ax, vertical_line_dict)
     ax.set_title(title)
+    ax.set_xlabel(x_label)
     ax.legend()
     show_figure(fig, plot_chart_streamlit, plot_chart)
 
@@ -51,6 +53,7 @@ def get_cumulative_distribution_function_chart(
     plot_chart: bool,
     bins: int = 30,
     title: str = "Distribution",
+    x_label: str = "",
     vertical_line_dict: dict[str, dict] | None = None,
 ) -> None:
     """Draw the cumulative distribution function."""
@@ -61,5 +64,6 @@ def get_cumulative_distribution_function_chart(
     ax.plot(bin_edges[1:], cdf, label="CDF")
     draw_vertical_lines(ax, vertical_line_dict)
     ax.set_title(title)
+    ax.set_xlabel(x_label)
     ax.legend()
     show_figure(fig, plot_chart_streamlit, plot_chart)

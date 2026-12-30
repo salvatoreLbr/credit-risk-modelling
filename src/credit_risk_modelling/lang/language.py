@@ -28,7 +28,20 @@ Ci sono due principali applicazioni dei modelli di credit risk:
 Nel credit risk si osserva la distribuzione delle perdite. Chi fa pricing è interessato
 alla parte centrale della distribuzione, mentre il risk manager è più interessato alla coda.
 """,
-            "distribution": "Distribuzione di probabilità",
+            "distribution": "Distribuzione delle perdite",
+            "portfolio": """
+I grafici mostrano le perdite simulate di un portafoglio di esempio: 100 controparti, con
+probabilità di default ed esposizioni diverse tra loro, default indipendenti e un'esposizione
+totale di 1000. Le perdite non sono mai negative e il rischio sta nella coda destra:
+
+- **Perdita attesa**: la perdita media.
+- **VaR 95%**: la perdita che non viene superata nel 95% dei casi.
+- **Expected shortfall 95%**: la perdita media nel peggiore 5% dei casi.
+""",
+            "loss": "Perdita",
+            "expected_loss": "Perdita attesa",
+            "pdf_title": "Densità delle perdite",
+            "cdf_title": "Distribuzione cumulata delle perdite",
             "cdf_intro": "La stessa distribuzione, in forma cumulata:",
         },
     },
@@ -61,7 +74,20 @@ The distribution of default losses is the object of central interest for credit-
 modellers. Pricing focuses on the central part of the distribution, while risk management
 is more interested in its tail.
 """,
-            "distribution": "Probability distribution",
+            "distribution": "Loss distribution",
+            "portfolio": """
+The charts show the simulated losses of a sample portfolio: 100 counterparties, each with its
+own default probability and exposure, independent defaults and a total exposure of 1000.
+Losses are never negative and the risk lies in the right tail:
+
+- **Expected loss**: the average loss.
+- **95% VaR**: the loss that is not exceeded in 95% of cases.
+- **95% expected shortfall**: the average loss in the worst 5% of cases.
+""",
+            "loss": "Loss",
+            "expected_loss": "Expected loss",
+            "pdf_title": "Loss density",
+            "cdf_title": "Cumulative loss distribution",
             "cdf_intro": "The same distribution, in cumulative form:",
         },
     },
