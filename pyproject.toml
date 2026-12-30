@@ -6,7 +6,7 @@ authors = [
     {name="Salvatore Albore", email="salvatore.albore@gmail.com"}
 ]
 readme = "README.md"
-license = {text = "MIT"}
+license = "GPL-3.0-only"
 requires-python = ">=3.10"
 dependencies = [
     "matplotlib>=3.6.2",
